@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toolbelt</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button id="backBtn" class="iconbtn" title="Back" hidden>←</button>
+      <h1 id="title" class="brand">TOOLBELT</h1>
+    </header>
+
+    <!-- ===================== HOME ===================== -->
+    <section id="home" class="view">
+      <ul class="toollist" id="toollist"></ul>
+      <footer class="foot">made by dongri · runs fully on-device</footer>
+    </section>
+
+    <!-- ===================== Base64 ===================== -->
+    <section id="view-base64" class="view tool" hidden>
+      <div class="panel">
+        <div class="field">
+          <textarea id="base64-message" placeholder="Text or Base64..."></textarea>
+        </div>
+        <div class="btnrow">
+          <button data-act="base64-encode">Encode</button>
+          <button data-act="base64-decode">Decode</button>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label>Result</label>
+            <button class="copy" data-copy="base64-result">Copy</button>
+          </div>
+          <textarea id="base64-result" placeholder="Result" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== JSON Lint ===================== -->
+    <section id="view-json-lint" class="view tool" hidden>
+      <div class="panel">
+        <div class="field">
+          <textarea id="json-message" placeholder="Paste JSON..."></textarea>
+        </div>
+        <div class="btnrow">
+          <button data-act="json-lint">Validate &amp; Format</button>
+          <button class="ghost" data-act="json-minify">Minify</button>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label>Result</label>
+            <button class="copy" data-copy="json-result">Copy</button>
+          </div>
+          <textarea id="json-result" placeholder="Result" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Secure Token ===================== -->
+    <section id="view-secure-token" class="view tool" hidden>
+      <div class="panel">
+        <div class="field">
+          <label for="token-length">Length</label>
+          <input type="number" id="token-length" value="32" min="1" max="256" />
+        </div>
+        <div class="field">
+          <label for="token-count">Count</label>
+          <input type="number" id="token-count" value="10" min="1" max="100" />
+        </div>
+        <div class="btnrow">
+          <button data-act="secure-token">Generate</button>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label>Result</label>
+            <button class="copy" data-copy="token-result">Copy</button>
+          </div>
+          <textarea id="token-result" class="tall" placeholder="Result" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Single Line ===================== -->
+    <section id="view-single-line" class="view tool" hidden>
+      <div class="panel">
+        <div class="field">
+          <textarea id="single-message" placeholder="Multi-line text..."></textarea>
+        </div>
+        <div class="btnrow">
+          <button data-act="single-strip">Remove all whitespace</button>
+          <button class="ghost" data-act="single-join">Join lines (space)</button>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label>Result</label>
+            <button class="copy" data-copy="single-result">Copy</button>
+          </div>
+          <textarea id="single-result" placeholder="Result" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Case Converter ===================== -->
+    <section id="view-case-converter" class="view tool" hidden>
+      <div class="panel">
+        <div class="field">
+          <label for="case-lower">lowercase</label>
+          <textarea id="case-lower" placeholder="lowercase"></textarea>
+        </div>
+        <div class="field">
+          <label for="case-upper">UPPERCASE</label>
+          <textarea id="case-upper" placeholder="UPPERCASE"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Kana Converter ===================== -->
+    <section id="view-kana-converter" class="view tool" hidden>
+      <div class="panel">
+        <div class="field">
+          <label for="kana-zen">全角カナ</label>
+          <textarea id="kana-zen" placeholder="トウキョウト　シブヤク（ひらがなでも可）"></textarea>
+        </div>
+        <div class="field">
+          <label for="kana-han">半角カナ</label>
+          <textarea id="kana-han" placeholder="ﾄｳｷｮｳﾄ ｼﾌﾞﾔｸ"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Hex Converter ===================== -->
+    <section id="view-hex-converter" class="view tool" hidden>
+      <div class="panel">
+        <div class="field">
+          <label for="hex-dec">10進数 (Decimal)</label>
+          <input type="text" id="hex-dec" placeholder="例: 255" />
+        </div>
+        <div class="field">
+          <label for="hex-hex">16進数 (Hexadecimal)</label>
+          <input type="text" id="hex-hex" placeholder="例: FF or 0xFF" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ETH Converter ===================== -->
+    <section id="view-eth-converter" class="view tool" hidden>
+      <div class="panel">
+        <div class="field">
+          <label for="eth-wei">Wei</label>
+          <input type="text" id="eth-wei" placeholder="Wei" />
+        </div>
+        <div class="field">
+          <label for="eth-gwei">Gwei</label>
+          <input type="text" id="eth-gwei" placeholder="Gwei" />
+        </div>
+        <div class="field">
+          <label for="eth-eth">Ether</label>
+          <input type="text" id="eth-eth" placeholder="Ether" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Wallet Sign ===================== -->
+    <section id="view-wallet-sign" class="view tool" hidden>
+      <div class="panel">
+        <p class="hint">
+          Connects to the wallet (e.g. MetaMask) injected into the
+          <b>active browser tab</b> and signs with <code>personal_sign</code>.
+        </p>
+        <div class="field">
+          <textarea id="ws-message" placeholder="Message to sign..."></textarea>
+        </div>
+        <div class="btnrow">
+          <button data-act="wallet-sign">Connect &amp; Sign</button>
+        </div>
+        <div id="ws-account" class="account" hidden></div>
+        <div class="field">
+          <div class="field-head">
+            <label>Signature</label>
+            <button class="copy" data-copy="ws-result">Copy</button>
+          </div>
+          <textarea id="ws-result" class="tall" placeholder="Signature" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
